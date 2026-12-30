@@ -4,6 +4,13 @@ import { NextResponse, type NextRequest } from "next/server";
 const PUBLIC_PATHS = ["/login"];
 
 export async function middleware(request: NextRequest) {
+  if (
+    request.nextUrl.pathname === "/icon.svg" ||
+    request.nextUrl.pathname === "/finance-tracker-opengraph.png"
+  ) {
+    return NextResponse.next();
+  }
+
   let response = NextResponse.next({ request: { headers: request.headers } });
 
   const supabase = createServerClient(

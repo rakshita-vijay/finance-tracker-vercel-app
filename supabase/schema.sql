@@ -81,6 +81,9 @@ security definer
 set search_path = public
 as $$
 begin
+  if lower(auth.jwt() ->> 'email') = 'demo@example.com' then
+    raise exception 'The demo account cannot be deleted.';
+  end if;
   delete from auth.users where id = auth.uid();
 end;
 $$;
