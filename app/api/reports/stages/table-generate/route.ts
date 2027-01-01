@@ -14,7 +14,7 @@ import { generateAsciiTableWithLLM } from "@/lib/agents/tableGenerator";
 // on same-origin fetches) so raw transaction rows never need to pass through
 // the browser - only this stage's output (the ASCII table text) does.
 export async function POST() {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   try {
     const user = await requireUser(supabase);

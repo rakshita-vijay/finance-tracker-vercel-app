@@ -6,7 +6,7 @@ import type { Transaction } from "@/lib/types";
 import { revalidatePath } from "next/cache";
 
 export async function generateReport() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -51,7 +51,7 @@ export async function generateReport() {
 }
 
 export async function deleteReport(id: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

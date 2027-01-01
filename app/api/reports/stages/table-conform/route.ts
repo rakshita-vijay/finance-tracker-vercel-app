@@ -21,7 +21,7 @@ import { conformAsciiTableWithLLM } from "@/lib/agents/tableConformer";
 //       widths), same as the original conformer agent.
 // Re-fetches transactions itself rather than trusting the client with them.
 export async function POST(req: Request) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   try {
     const user = await requireUser(supabase);

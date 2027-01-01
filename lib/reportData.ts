@@ -1,7 +1,7 @@
 import type { createClient } from "./supabase/server";
 import { HEADERS, type Budget, type Transaction } from "./types";
 
-type SupabaseClient = ReturnType<typeof createClient>;
+type SupabaseClient = Awaited<ReturnType<typeof createClient>>;
 
 export class AuthError extends Error {
   constructor() {

@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import BudgetForm from "./BudgetForm";
 
 export default async function ChangeBudgetPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

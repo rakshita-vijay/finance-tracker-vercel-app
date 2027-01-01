@@ -1,8 +1,12 @@
 import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
-  const supabase = createClient();
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -11,7 +15,7 @@ export async function GET(request: Request, { params }: { params: { id: string }
   const { data, error } = await supabase
     .from("reports")
     .select("content, created_at")
-    .eq("id", params.id)
+    .eq("id", id)
     .eq("user_id", user.id)
     .maybeSingle();
 
@@ -20,7 +24,7 @@ export async function GET(request: Request, { params }: { params: { id: string }
   return new NextResponse(data.content, {
     headers: {
       "Content-Type": "text/markdown",
-      "Content-Disposition": `attachment; filename="report_${params.id}.md"`,
+      "Content-Disposition": `attachment; filename="report_${id}.md"`,
     },
   });
 }

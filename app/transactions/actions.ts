@@ -13,7 +13,7 @@ export type NewTransaction = {
 };
 
 export async function addTransactions(rows: NewTransaction[]) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

@@ -9,7 +9,7 @@ import { crossCheckBudgetMath } from "@/lib/agents/budgetAuditor";
 // code-computed version of the same math - two independent answers,
 // reconciled by a third LLM call rather than either one trusted blindly.
 export async function POST(req: Request) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   try {
     const user = await requireUser(supabase);
