@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Transaction } from "@/lib/types";
 
 export default async function ViewSpendingPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

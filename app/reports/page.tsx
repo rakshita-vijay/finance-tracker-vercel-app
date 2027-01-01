@@ -4,7 +4,7 @@ import ReportGenerator from "./ReportGenerator";
 import ReportHistoryItem from "./ReportHistoryItem";
 
 export default async function GenerateReportPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import WipeForm from "./WipeForm";
 
 export default async function WipeTransactionsPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

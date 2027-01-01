@@ -27,7 +27,7 @@ export async function login(formData: FormData): Promise<AuthResult | undefined>
     return { error: INVALID_CREDENTIALS };
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
@@ -71,7 +71,7 @@ export async function register(formData: FormData): Promise<AuthResult | undefin
     email = `${identifier}@${PLACEHOLDER_EMAIL_DOMAIN}`;
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({ email, password });
 
   if (error) {

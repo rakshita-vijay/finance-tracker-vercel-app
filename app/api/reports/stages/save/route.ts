@@ -9,7 +9,7 @@ import { AuthError, requireUser } from "@/lib/reportData";
 // report into the `reports` table (same insert your app already did), plus
 // the analyst agent's raw output alongside it as an audit trail.
 export async function POST(req: Request) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   try {
     const user = await requireUser(supabase);

@@ -7,7 +7,7 @@ import { generateFinancialBrief } from "@/lib/agents/consultant";
 // 3's raw analysis text, string-glued into its prompt as context (plain-text
 // handoff, no JSON), plus the validated table for the Appendix.
 export async function POST(req: Request) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   try {
     const user = await requireUser(supabase);

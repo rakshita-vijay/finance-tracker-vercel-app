@@ -7,7 +7,7 @@ import { analyzeTransactions } from "@/lib/agents/analyst";
 // budget itself; the validated table text comes from the client since it's
 // already a derived, display-bound artifact (not raw DB rows).
 export async function POST(req: Request) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   try {
     const user = await requireUser(supabase);

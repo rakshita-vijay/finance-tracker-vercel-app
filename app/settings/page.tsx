@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import SettingsControls from "./SettingsControls";
 
 export default async function AccountSettingsPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
