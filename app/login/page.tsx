@@ -28,7 +28,11 @@ export default function LoginPage() {
           <div className="field">
             <label>Email or Username</label>
             <input name="identifier" type="text" required />
-            {mode === "register" && (
+            {mode === "login" ? (
+              <div className="pill" style={{ marginTop: 4 }}>
+                Use your email, or the username you registered without an email.
+              </div>
+            ) : (
               <div className="pill" style={{ marginTop: 4 }}>
                 Enter an email if you want account recovery, or just a username for a quick signup.
               </div>

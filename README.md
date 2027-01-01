@@ -25,7 +25,7 @@ This is the improved, Vercel-hosted rebuild of the original [Streamlit version](
 ## ✨ Features
 
 - **🔐 Authentication**
-  - Register and log in with email and password.
+  - Register with an email or username; log in with your email or, for username-only accounts, your username.
   - Email confirmation is optional (set in Supabase).
 - **🧾 Add Transactions**
   - Log expenses and income with full details.

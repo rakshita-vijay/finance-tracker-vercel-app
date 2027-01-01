@@ -107,25 +107,6 @@ create policy "Users manage their own profile"
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
--- Lets the (logged-out) login form resolve "username" -> email so it can
--- then call signInWithPassword. Only ever returns the email string - never
--- the full profiles/users row - to limit what an anonymous caller can learn.
-create or replace function public.email_for_username(input_username text)
-returns text
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare
-  found_email text;
-begin
-  select u.email into found_email
-  from public.profiles p
-  join auth.users u on u.id = p.user_id
-  where p.username = input_username;
-
-  return found_email;
-end;
-$$;
-
-grant execute on function public.email_for_username(text) to anon, authenticated;
+-- Username-only sign-ins derive their placeholder email in the app. Remove
+-- the former public lookup, which exposed account email addresses.
+drop function if exists public.email_for_username(text);

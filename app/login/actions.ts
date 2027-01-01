@@ -6,44 +6,39 @@ import { redirect } from "next/navigation";
 type AuthResult = { error?: string; success?: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const USERNAME_RE = /^[a-zA-Z0-9_.-]{3,32}$/;
+const PLACEHOLDER_EMAIL_DOMAIN = "users.financetracker.invalid";
+const INVALID_CREDENTIALS = "Invalid email, username, or password.";
 
 export async function login(formData: FormData): Promise<AuthResult | undefined> {
   const identifier = String(formData.get("identifier") ?? "").trim();
   const password = String(formData.get("password") ?? "");
 
   if (!identifier || !password) {
-    return { error: "Please enter your email/username and password." };
+    return { error: INVALID_CREDENTIALS };
+  }
+
+  let email: string;
+  if (EMAIL_RE.test(identifier)) {
+    email = identifier;
+  } else if (USERNAME_RE.test(identifier)) {
+    email = `${identifier}@${PLACEHOLDER_EMAIL_DOMAIN}`;
+  } else {
+    return { error: INVALID_CREDENTIALS };
   }
 
   const supabase = createClient();
-
-  let email = identifier;
-  if (!EMAIL_RE.test(identifier)) {
-    const { data: resolvedEmail, error: lookupError } = await supabase.rpc(
-      "email_for_username",
-      { input_username: identifier }
-    );
-    if (lookupError || !resolvedEmail) {
-      return { error: "No account found for that username." };
-    }
-    email = resolvedEmail;
-  }
-
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
-    return { error: error.message };
+    return { error: INVALID_CREDENTIALS };
   }
 
   redirect("/");
 }
 
-const USERNAME_RE = /^[a-zA-Z0-9_.-]{3,32}$/;
-
 // Supabase Auth always needs a real-looking email, even for "username-only"
 // signups - this is a syntactically valid but non-deliverable placeholder.
-const PLACEHOLDER_EMAIL_DOMAIN = "users.financetracker.invalid";
-
 function sanitizeUsername(raw: string): string {
   let u = raw.replace(/[^a-zA-Z0-9_.-]/g, "");
   if (u.length < 3) u = u.padEnd(3, "0");
